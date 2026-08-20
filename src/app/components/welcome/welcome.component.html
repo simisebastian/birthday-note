@@ -1,0 +1,20 @@
+<section class="scene welcome" aria-labelledby="welcome-title">
+  <div class="pitch-lines" aria-hidden="true"></div>
+  <div class="pitch-circle" aria-hidden="true"></div>
+  <span class="star star--one" aria-hidden="true">★</span>
+  <span class="star star--two" aria-hidden="true">★</span>
+  <span class="star star--three" aria-hidden="true">✦</span>
+  <span class="football football--one" aria-hidden="true">⚽</span>
+  <span class="football football--two" aria-hidden="true">⚽</span>
+
+  <div class="welcome__content">
+    <p class="welcome__eyebrow">A birthday matchday, made with love</p>
+    <h1 id="welcome-title">I have a little surprise for you, {{ recipientName }} <span aria-hidden="true">⚽</span></h1>
+    <p class="welcome__pause">But first…</p>
+    <p class="welcome__subtitle">Are you ready for the challenge?</p>
+    <button class="cta-button" type="button" (click)="openSurprise()">
+      <span>Kick Off</span>
+      <span aria-hidden="true">⚽</span>
+    </button>
+  </div>
+</section>

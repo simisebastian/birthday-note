@@ -1,0 +1,27 @@
+<section class="scene memory-page memory-cup" aria-labelledby="memory-title">
+  <div class="pitch-lines" aria-hidden="true"></div>
+  <span class="star star--one" aria-hidden="true">★</span><span class="star star--two" aria-hidden="true">✦</span>
+  <div class="memory-cup__content">
+    <header class="memory-cup__intro">
+      <p class="memory-cup__eyebrow">Okay, Mr. Football Expert… <span aria-hidden="true">⚽</span></p>
+      <h1 id="memory-title">Let’s see if you know <em>our</em> game just as well.</h1>
+      <p>Five questions. Five memories. One final score. <span aria-hidden="true">❤️</span></p>
+    </header>
+    <section class="memory-card challenge-card" aria-labelledby="cup-title">
+      <div class="challenge-card__topline"><div><p id="cup-title" class="challenge-card__label">The Memory Cup</p><p class="challenge-card__description">Let’s see how well you remember our story.</p></div><span class="trophy" aria-hidden="true">★</span></div>
+      <div class="progress" aria-label="Memory Cup progress"><span class="progress__balls" aria-hidden="true">@for (round of questions; track round.id) { <span [class.progress__ball--scored]="round.id <= completedQuestions">⚽</span> }</span><strong>{{ completedQuestions }} / {{ questions.length }}</strong></div>
+      @if (!isComplete) {
+        <div class="question question-section" [class.question--correct]="isCorrect" [class.question--error]="showError">
+          <p class="question__count">Question {{ currentQuestionIndex + 1 }} of {{ questions.length }}</p><h2>{{ currentQuestion.question }}</h2><p class="question__format">Enter the date as <strong>DDMMYY</strong></p>
+          <div class="digit-inputs" aria-label="Six digit date answer" (paste)="onPaste($event)">@for (digit of digits; track $index) { <input #digitInput type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" [value]="digit" [attr.aria-label]="'Date digit ' + ($index + 1)" (input)="onDigitInput($index, $event)" (keydown)="onKeyDown($index, $event)"> }</div>
+          @if (isCorrect) { <p class="answer-feedback answer-feedback--goal" role="status" aria-live="polite"><strong>GOAL! ⚽</strong><span>You remembered! ❤️</span></p><div class="goal-burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div> } @else if (showError) { <p class="answer-feedback" role="status" aria-live="polite"><strong>Offside! ⚽</strong><span>Try again.</span></p> }
+          <!-- @if (!showSuccess) { <div class="memory-board" aria-label="Memory date puzzle progress">@for (row of questions; track row.id; let rowIndex = $index) { <div class="memory-board__row" [class.memory-board__row--filled]="rowIndex < completedQuestions"><span class="memory-board__label">Q{{ row.id }}</span>@for (digit of rowDigits(rowIndex); track $index) { <span class="memory-board__cell">{{ digit }}</span> }</div> }</div> } -->
+          @if (!isCorrect) { <button type="button" class="check-button" (click)="checkAnswer()">Check Answer <span aria-hidden="true">⚽</span></button> }
+          @if (showNextButton) { <button type="button" class="next-button" (click)="nextQuestion()">{{ currentQuestionIndex === questions.length - 1 ? 'See Your Score' : 'Next Question' }} <span aria-hidden="true">⚽</span></button> }
+        </div>
+      } @else {
+        <div class="complete-state" role="status" aria-live="polite"><p class="complete-state__score">5 / 5 <span aria-hidden="true">⚽</span></p><h2>Perfect score!</h2><p class="complete-state__copy">Okay… you really do know your football.<br><br>But more importantly…<br>You remember our story. <span aria-hidden="true">❤️</span></p><p class="complete-state__ready">Ready for the next surprise?</p><button type="button" class="check-button" (click)="continue()">Let’s Go <span aria-hidden="true">⚽</span></button></div>
+      }
+    </section>
+  </div>
+</section>

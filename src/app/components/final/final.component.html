@@ -1,0 +1,43 @@
+<section class="scene final-scene" aria-labelledby="final-title">
+  <div class="final-scene__wash" aria-hidden="true"></div>
+  <span class="heart heart--one" aria-hidden="true">♥</span>
+  <span class="heart heart--two" aria-hidden="true">♥</span>
+  <span class="heart heart--three" aria-hidden="true">♥</span>
+  <span class="star star--one" aria-hidden="true">✦</span>
+  <span class="star star--two" aria-hidden="true">★</span>
+
+  <div class="final-card">
+    <div class="final-card__photo-column">
+      <div class="memory-photo-frame" [class.memory-photo-frame--placeholder]="!displayPhotoUrl">
+        @if (displayPhotoUrl) {
+          <img class="memory-photo" [src]="displayPhotoUrl" alt="A favorite memory of us">
+          <span class="photo-wash" aria-hidden="true"></span>
+        } @else {
+          <div class="photo-placeholder" role="img" aria-label="Our favorite memory placeholder">
+            <span aria-hidden="true">♥</span>
+            <p>Our favorite<br>memory</p>
+          </div>
+        }
+        <span class="photo-star photo-star--one" aria-hidden="true">✦</span>
+        <span class="photo-star photo-star--two" aria-hidden="true">♥</span>
+      </div>
+      <p class="photo-caption">A little keepsake of us <span aria-hidden="true">♥</span></p>
+    </div>
+
+    <article class="final-letter">
+      <span class="final-letter__heart" aria-hidden="true">♥</span>
+      <p class="final-letter__eyebrow">For my favorite person</p>
+      <h1 id="final-title">Happy Birthday, my love <span aria-hidden="true">❤️</span></h1>
+
+      <div class="final-letter__message">
+        <p>No matter how far life takes us, my heart will always find its way back to you. You are my home, my safest place, and my favorite person. I’m so grateful for every memory, every laugh, and every little moment we share.</p>
+        <p>I just wish for you to be happy, healthy, and blessed always. I love you more than words can ever say. <span aria-hidden="true">❤️</span></p>
+      </div>
+
+      <p class="final-letter__forever">Happy Birthday, my forever person. <span aria-hidden="true">❤️</span></p>
+      <p class="final-letter__signature">With all my love,<br><strong>{{ senderName }}</strong> <span aria-hidden="true">❤️</span></p>
+    </article>
+  </div>
+
+  <button type="button" class="replay-button" (click)="replay()">Replay Surprise <span aria-hidden="true">↻</span></button>
+</section>

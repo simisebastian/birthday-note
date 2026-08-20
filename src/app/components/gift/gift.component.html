@@ -1,0 +1,33 @@
+<section class="scene gift-scene" aria-labelledby="gift-title">
+  <span class="sparkle sparkle--one" aria-hidden="true">✦</span>
+  <span class="sparkle sparkle--two" aria-hidden="true">✦</span>
+  <span class="sparkle sparkle--three" aria-hidden="true">✦</span>
+
+  <div class="gift-scene__content" [class.gift-scene__content--opened]="isOpened">
+    <p class="gift-scene__eyebrow">For a special someone</p>
+    <h1 id="gift-title">There is something waiting for you…</h1>
+
+    <div class="gift-wrap">
+      <div class="gift-box" [class.gift-box--opened]="isOpened" aria-hidden="true">
+        <div class="gift-box__lid">
+          <span class="gift-box__bow gift-box__bow--left"></span>
+          <span class="gift-box__bow gift-box__bow--right"></span>
+          <span class="gift-box__knot"></span>
+        </div>
+        <div class="gift-box__body"><span></span></div>
+        <div class="gift-box__burst"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+
+    @if (!isOpened) {
+      <button class="gift-button" type="button" (click)="openGift()">
+        Open Gift <span aria-hidden="true">✦</span>
+      </button>
+    } @else {
+      <div class="gift-reveal" aria-live="polite">
+        <p>A little something made just for you <span aria-hidden="true">♥</span></p>
+        <button class="next-button" type="button" (click)="next()">Next <span aria-hidden="true">→</span></button>
+      </div>
+    }
+  </div>
+</section>

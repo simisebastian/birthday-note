@@ -1,0 +1,59 @@
+<section class="scene photo-screen" aria-labelledby="photo-title">
+  <div class="pitch-lines" aria-hidden="true"></div>
+  <span class="star star--one" aria-hidden="true">★</span>
+  <span class="star star--two" aria-hidden="true">✦</span>
+  <span class="heart heart--one" aria-hidden="true">♥</span>
+  <span class="heart heart--two" aria-hidden="true">♥</span>
+
+  <div class="photo-screen__content">
+    <header>
+      <p class="photo-screen__eyebrow">The game is almost over… <span aria-hidden="true">⚽</span></p>
+      <h1 id="photo-title">One more thing… <span aria-hidden="true">♥</span></h1>
+      <p>Which picture of us is your favorite?</p>
+    </header>
+
+    <div class="memory-card" [class.memory-card--has-photo]="previewUrl">
+      @if (previewUrl) {
+        <img [src]="previewUrl" alt="Selected favorite memory" class="memory-card__image">
+        <div class="memory-card__overlay" aria-hidden="true"></div>
+      } @else {
+        <div class="memory-card__empty" aria-hidden="true">
+          <span>♥</span>
+          <p>Your favorite memory of us<br>goes here.</p>
+          <small>Upload a picture to continue.</small>
+        </div>
+      }
+      <span class="memory-card__corner memory-card__corner--one" aria-hidden="true"></span>
+      <span class="memory-card__corner memory-card__corner--two" aria-hidden="true"></span>
+    </div>
+
+    @if (previewUrl) {
+      <p class="photo-note">A memory worth keeping. <span aria-hidden="true">♥</span></p>
+    } @else {
+      <p class="photo-note">Upload your favorite picture of us.</p>
+    }
+
+    @if (errorMessage) {
+      <p class="upload-error" role="alert">{{ errorMessage }}</p>
+    }
+
+    <input
+      #photoInput
+      id="photoInput"
+      class="file-input"
+      type="file"
+      accept="image/*"
+      aria-label="Choose your favorite picture of us"
+      (change)="onFileSelected($event)"
+    >
+
+    <div class="photo-actions">
+      <label class="upload-button" for="photoInput">
+        {{ previewUrl ? 'Choose Another' : 'Upload Our Picture' }} <span aria-hidden="true">{{ previewUrl ? '↺' : '♥' }}</span>
+      </label>
+      <button type="button" class="continue-button" [disabled]="!selectedFile && !previewUrl" (click)="continue()">
+        Continue <span aria-hidden="true">♥</span>
+      </button>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,14 @@
+<section class="scene football-page" aria-labelledby="football-title">
+  <div class="pitch-lines" aria-hidden="true"></div><span class="star star--one" aria-hidden="true">✦</span><span class="star star--two" aria-hidden="true">☆</span>
+  <main class="quiz-card">
+    <header class="quiz-intro"><p class="quiz-eyebrow">⚽ The Football Challenge</p><h1 id="football-title">I know you’re a football expert…</h1><p>Let’s see if you really are.</p><small>4 questions. 4 chances to prove it. Let’s play! ⚽</small></header>
+    <div class="scoreboard" aria-label="Goals scored" aria-live="polite"><span>Goals</span><div class="scoreboard__balls" aria-hidden="true">@for (goal of [1, 2, 3, 4]; track goal) { <i [class.completed]="goal <= score">{{ goal <= score ? '⚽' : '⚪' }}</i> }</div><strong>{{ score }} / {{ questions.length }}</strong></div>
+
+    @if (!isComplete) {
+      <section class="question-panel"><p class="question-count">Question {{ currentQuestionIndex + 1 }} of {{ questions.length }}</p><h2>{{ currentQuestion.question }}</h2><div class="answer-options">@for (option of currentQuestion.options; track $index) { <button type="button" class="answer-button" [class.correct]="answerSubmitted && $index === currentQuestion.correctAnswer" [class.incorrect]="answerSubmitted && $index === selectedAnswer && !isCorrect" [disabled]="answerSubmitted" (click)="selectAnswer($index)"><span>{{ ['A', 'B', 'C'][$index] }}</span>{{ option }}</button> }</div></section>
+      @if (answerSubmitted) { <section class="result-section" [class.goal-result]="isCorrect" [class.saved-result]="!isCorrect" role="status" aria-live="polite">@if (isCorrect) { <strong>⚽ GOOOOAL!</strong><p>Okayyy… football expert!</p><div class="sparkles" aria-hidden="true">✦ ⚽ ✦</div> } @else { <strong>SAVED!</strong><p>The keeper got that one. Nice try…</p><small>The correct answer was: {{ currentQuestion.options[currentQuestion.correctAnswer] }}</small> }<button type="button" class="next-button" (click)="nextQuestion()">Next →</button></section> }
+    } @else {
+      <section class="completion-section" role="status" aria-live="polite"><p>Full Time!</p><div aria-hidden="true">⚽ ⚽ ⚽ ⚽</div><strong>{{ score }} / {{ questions.length }} ⚽</strong>@if (score === questions.length) { <h2>Okay… you really are a football expert.</h2> } @else { <h2>Not bad at all!</h2> }<p>But now comes the real challenge…<br>Do you remember <em>our</em> story? ❤️</p><button type="button" class="continue-button" (click)="continueToMemory()">Enter The Memory Cup ❤️</button></section>
+    }
+  </main>
+</section>

@@ -1,0 +1,52 @@
+<section class="scene balloon-game" aria-labelledby="balloon-title">
+  <span class="game-sparkle game-sparkle--one" aria-hidden="true">✦</span>
+  <span class="game-sparkle game-sparkle--two" aria-hidden="true">✦</span>
+  <span class="game-sparkle game-sparkle--three" aria-hidden="true">✦</span>
+
+  <header class="balloon-game__header">
+    <p class="balloon-game__kicker">A tiny challenge</p>
+    <h1 id="balloon-title">Pop all the balloons</h1>
+    @if (!isComplete) {
+      <p class="balloon-game__counter" aria-live="polite">
+        {{ balloonsLeft }} {{ balloonsLeft === 1 ? 'balloon' : 'balloons' }} left
+      </p>
+    }
+  </header>
+
+  <div class="balloon-field" [class.balloon-field--complete]="isComplete">
+    @for (balloon of balloons; track balloon.id) {
+      <button
+        class="balloon"
+        type="button"
+        [class.balloon--popped]="balloon.popped"
+        [style.--balloon-color]="balloon.color"
+        [style.left]="balloon.left"
+        [style.top]="balloon.top"
+        [style.--drift-delay]="balloon.driftDelay"
+        [attr.aria-label]="balloon.popped ? 'Balloon popped' : 'Pop balloon ' + balloon.id"
+        [attr.aria-pressed]="balloon.popped"
+        (click)="pop(balloon)"
+      >
+        <span class="balloon__shape" aria-hidden="true"></span>
+        <span class="balloon__knot" aria-hidden="true"></span>
+        <span class="balloon__string" aria-hidden="true"></span>
+        <span class="pop-particles" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+        </span>
+      </button>
+    }
+  </div>
+
+  @if (isComplete) {
+    <div class="success" role="status" aria-live="assertive">
+      <span class="success__heart" aria-hidden="true">♥</span>
+      <p>Yay!</p>
+      <span class="success__hint">Your surprise is opening…</span>
+    </div>
+    <div class="confetti" aria-hidden="true">
+      @for (piece of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]; track piece) {
+        <i [style.--piece]="piece"></i>
+      }
+    </div>
+  }
+</section>

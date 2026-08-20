@@ -1,0 +1,246 @@
+:host {
+  display: block;
+}
+
+.balloon-game {
+  isolation: isolate;
+  align-items: flex-start;
+  padding-top: clamp(4.5rem, 12svh, 7rem);
+  background:
+    radial-gradient(circle at 16% 91%, rgba(253, 216, 229, 0.8), transparent 23rem),
+    radial-gradient(circle at 93% 9%, rgba(231, 219, 243, 0.8), transparent 24rem),
+    linear-gradient(145deg, #fff9fc, #fff4f8 65%, #fdf0f6);
+}
+
+.balloon-game__header {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  text-align: center;
+  animation: enter 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.balloon-game__kicker {
+  margin: 0 0 0.75rem;
+  color: var(--accent-dark);
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.25rem, 10.5vw, 4.4rem);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.balloon-game__counter {
+  margin: 0.9rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+}
+
+.balloon-field {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.balloon {
+  --balloon-color: var(--accent);
+  --drift-delay: 0s;
+  position: absolute;
+  width: 4.6rem;
+  height: 7.8rem;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  animation: balloon-drift 5.5s ease-in-out var(--drift-delay) infinite;
+  transition: opacity 180ms ease;
+
+  &:focus-visible {
+    outline: 3px solid rgba(61, 38, 48, 0.36);
+    outline-offset: 7px;
+    border-radius: 50%;
+  }
+
+  &:active:not(.balloon--popped) .balloon__shape {
+    transform: scale(0.93);
+  }
+}
+
+.balloon__shape {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 4rem;
+  height: 4.8rem;
+  border-radius: 50% 50% 48% 48%;
+  background:
+    radial-gradient(circle at 31% 24%, rgba(255, 255, 255, 0.72) 0 7%, transparent 8%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.18), transparent 48%),
+    var(--balloon-color);
+  box-shadow: inset -0.45rem -0.55rem 0.85rem rgba(63, 42, 57, 0.1), 0 10px 18px rgba(80, 30, 50, 0.1);
+  transform: translateX(-50%);
+  transition: transform 120ms ease;
+}
+
+.balloon__knot {
+  position: absolute;
+  top: 4.45rem;
+  left: 50%;
+  width: 0.58rem;
+  height: 0.65rem;
+  background: var(--balloon-color);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform: translateX(-50%);
+}
+
+.balloon__string {
+  position: absolute;
+  top: 4.95rem;
+  left: 50%;
+  width: 1px;
+  height: 2.3rem;
+  background: rgba(102, 70, 82, 0.45);
+  transform: translateX(-50%) rotate(5deg);
+  transform-origin: top;
+}
+
+.balloon--popped {
+  pointer-events: none;
+  animation: none;
+}
+
+.balloon--popped .balloon__shape,
+.balloon--popped .balloon__knot,
+.balloon--popped .balloon__string {
+  opacity: 0;
+  animation: pop-away 260ms ease-out forwards;
+}
+
+.pop-particles i {
+  position: absolute;
+  top: 2.3rem;
+  left: 50%;
+  width: 0.36rem;
+  height: 0.36rem;
+  border-radius: 50%;
+  background: var(--balloon-color);
+  opacity: 0;
+}
+
+.balloon--popped .pop-particles i {
+  animation: particle 460ms ease-out forwards;
+}
+
+.pop-particles i:nth-child(1) { --x: -2.4rem; --y: -1.5rem; }
+.pop-particles i:nth-child(2) { --x: 2.2rem; --y: -1.7rem; animation-delay: 20ms; }
+.pop-particles i:nth-child(3) { --x: -1.8rem; --y: 1.7rem; animation-delay: 35ms; }
+.pop-particles i:nth-child(4) { --x: 2rem; --y: 1.5rem; animation-delay: 10ms; }
+.pop-particles i:nth-child(5) { --x: 0.1rem; --y: -2.6rem; animation-delay: 25ms; }
+.pop-particles i:nth-child(6) { --x: 0.2rem; --y: 2.5rem; animation-delay: 45ms; }
+
+.success {
+  position: absolute;
+  z-index: 3;
+  top: 53%;
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  animation: success-in 500ms 150ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform: translate(-50%, -50%);
+}
+
+.success__heart {
+  color: var(--accent);
+  font-size: 2.3rem;
+  line-height: 1;
+}
+
+.success p {
+  margin: 0.35rem 0 0.15rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 3rem;
+  letter-spacing: -0.06em;
+}
+
+.success__hint {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+.game-sparkle {
+  position: absolute;
+  z-index: 0;
+  color: rgba(222, 126, 154, 0.45);
+  animation: twinkle 4.8s ease-in-out infinite;
+}
+
+.game-sparkle--one { top: 21%; left: 12%; }
+.game-sparkle--two { top: 38%; right: 12%; font-size: 0.75rem; animation-delay: -2s; }
+.game-sparkle--three { bottom: 17%; left: 15%; font-size: 0.75rem; animation-delay: -3.2s; }
+
+.confetti {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.confetti i {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  width: 0.42rem;
+  height: 0.82rem;
+  background: hsl(calc(330deg + var(--piece) * 17deg), 65%, 70%);
+  animation: confetti 850ms cubic-bezier(0.15, 0.75, 0.3, 1) both;
+  animation-delay: calc(var(--piece) * 18ms);
+}
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes balloon-drift {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-14px) rotate(2.5deg); }
+}
+
+@keyframes pop-away {
+  to { opacity: 0; transform: translateX(-50%) scale(1.55); }
+}
+
+@keyframes particle {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(0.25); }
+}
+
+@keyframes success-in {
+  from { opacity: 0; transform: translate(-50%, -42%); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8) rotate(0deg); }
+  50% { opacity: 0.9; transform: scale(1.15) rotate(15deg); }
+}
+
+@keyframes confetti {
+  from { opacity: 1; transform: rotate(0deg) translate(0, 0); }
+  to { opacity: 0; transform: rotate(calc(var(--piece) * 90deg)) translate(calc((var(--piece) - 6) * 5vw), calc(-18vh + var(--piece) * 6vh)); }
+}
+
+@media (min-width: 48rem) {
+  .balloon {
+    transform: scale(1.16);
+  }
+}

@@ -1,0 +1,24 @@
+<section class="scene celebration" aria-labelledby="celebration-title">
+  <div class="celebration__glow" aria-hidden="true"></div>
+  <span class="heart heart--one" aria-hidden="true">♥</span>
+  <span class="heart heart--two" aria-hidden="true">♥</span>
+  <span class="heart heart--three" aria-hidden="true">♥</span>
+  <span class="sparkle sparkle--one" aria-hidden="true">✦</span>
+  <span class="sparkle sparkle--two" aria-hidden="true">✦</span>
+
+  <div class="confetti" aria-hidden="true">
+    @for (piece of [1, 2, 3, 4, 5, 6, 7, 8, 9]; track piece) {
+      <i [style.--piece]="piece"></i>
+    }
+  </div>
+
+  <div class="celebration__content">
+    <span class="celebration__icon" aria-hidden="true">✦</span>
+    <p class="celebration__eyebrow">You did it</p>
+    <h1 id="celebration-title">You found your surprise!</h1>
+    <p class="celebration__copy">A little more magic is waiting for you.</p>
+    <button class="continue-button" type="button" (click)="continue()">
+      Continue <span aria-hidden="true">♥</span>
+    </button>
+  </div>
+</section>

@@ -1,0 +1,16 @@
+<section class="scene message-scene" aria-labelledby="letter-title">
+  <span class="heart heart--one" aria-hidden="true">♥</span>
+  <span class="heart heart--two" aria-hidden="true">♥</span>
+  <span class="sparkle sparkle--one" aria-hidden="true">✦</span>
+
+  <article class="letter">
+    <div class="letter__stamp" aria-hidden="true">♥</div>
+    <p class="letter__label">A note for you</p>
+    <h1 id="letter-title">Dear {{ recipientName }},</h1>
+    <p class="letter__message">{{ message }}</p>
+    <div class="letter__footer">
+      <span aria-hidden="true">✦</span>
+      <button type="button" (click)="continue()">One more thing <span aria-hidden="true">→</span></button>
+    </div>
+  </article>
+</section>
