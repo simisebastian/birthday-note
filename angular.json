@@ -15,7 +15,7 @@
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "assets": [
-              "_redirects"
+              "public"
             ],
             "styles": ["src/styles.scss"]
           },
